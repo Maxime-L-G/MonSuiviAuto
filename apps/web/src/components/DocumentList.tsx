@@ -64,20 +64,24 @@ export function DocumentList({ vehicleId }: { vehicleId: string }) {
     await load()
   }
 
-  function handleDownload(doc: Document) {
+  async function handleDownload(doc: Document) {
+    setError(null)
     const token = getToken()
-    fetch(`${API_URL}/documents/${doc.id}/download`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-    })
-      .then((res) => res.blob())
-      .then((blob) => {
-        const url = URL.createObjectURL(blob)
-        const a = document.createElement("a")
-        a.href = url
-        a.download = doc.originalName
-        a.click()
-        URL.revokeObjectURL(url)
+    try {
+      const res = await fetch(`${API_URL}/documents/${doc.id}/download`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
       })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = doc.originalName
+      a.click()
+      URL.revokeObjectURL(url)
+    } catch {
+      setError("Impossible de télécharger ce document. Réessaie dans quelques instants.")
+    }
   }
 
   return (
