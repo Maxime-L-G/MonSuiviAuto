@@ -1,4 +1,5 @@
-import express from "express"
+import express, { NextFunction, Request, Response } from "express"
+import multer from "multer"
 import cors from "cors"
 import helmet from "helmet"
 import rateLimit from "express-rate-limit"
@@ -43,6 +44,17 @@ export function createApp() {
   app.use(documentRouter)
   app.use(garagesRouter)
   app.use(notificationRouter)
+
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (err instanceof multer.MulterError) {
+      const error = err.code === "LIMIT_FILE_SIZE" ? "FILE_TOO_LARGE" : "INVALID_FILE"
+      return res.status(400).json({ error })
+    }
+    if (err instanceof Error && err.message === "UNSUPPORTED_FILE_TYPE") {
+      return res.status(400).json({ error: "UNSUPPORTED_FILE_TYPE" })
+    }
+    return next(err)
+  })
 
   return app
 }
