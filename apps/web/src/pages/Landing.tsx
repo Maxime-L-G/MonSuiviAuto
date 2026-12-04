@@ -48,19 +48,19 @@ export function Landing() {
         <section className="bg-gradient-to-br from-[#1d4ed8] to-[#312e81] px-6 py-20 text-center text-white" aria-labelledby="hero-title">
           <div className="mx-auto max-w-3xl">
             <span className="mb-6 inline-block rounded-full border border-white/30 bg-white/15 px-4 py-1.5 text-sm font-semibold">
-              ✨ Gratuit · Sans engagement · Aucune carte requise
+              Gratuit · Sans engagement · Aucune carte requise
             </span>
             <h1 id="hero-title" className="mb-4 text-4xl font-black leading-tight sm:text-5xl">
-              Gérez l'entretien de votre voiture sans jamais rien oublier
+              Gérez l'entretien de tous vos véhicules, personnels et professionnels
             </h1>
             <p className="mb-8 text-lg text-white/80">
-              Rappels automatiques, suivi des coûts, documents centralisés et recherche de garages. Tout ce qu'il vous faut pour garder votre véhicule en parfait état.
+              Artisans, commerçants, indépendants : rappels automatiques, factures centralisées et suivi des coûts, véhicule par véhicule. Pour un utilitaire comme pour la voiture familiale.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link to="/register" className="rounded-full bg-white px-8 py-3 text-base font-bold text-primary hover:bg-blue-50" aria-label="Créer votre compte gratuitement">
-                Essayer gratuitement →
+              <Link to="/register" className="rounded-full bg-white px-8 py-3 text-base font-bold text-primary hover:bg-blue-50">
+                Essayer gratuitement <span aria-hidden="true">→</span>
               </Link>
-              <Link to="/login" className="rounded-full border border-white/40 px-8 py-3 text-base font-semibold text-white hover:bg-white/10" aria-label="Se connecter à votre compte">
+              <Link to="/login" className="rounded-full border border-white/40 px-8 py-3 text-base font-semibold text-white hover:bg-white/10">
                 Se connecter
               </Link>
             </div>
@@ -81,7 +81,7 @@ export function Landing() {
               Vous reconnaissez-vous dans ces situations ?
             </h2>
             <p className="mb-10 text-center text-muted">
-              Des milliers d'automobilistes font face à ces problèmes chaque année.
+              Une voiture ou toute une flotte : les mêmes problèmes reviennent.
             </p>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -94,20 +94,20 @@ export function Landing() {
                 {
                   iconPath: "M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z",
                   iconColor: "text-blue-500",
-                  title: "Les documents éparpillés",
-                  desc: "Factures, contrôles techniques, garanties... introuvables au moment où vous en avez besoin.",
+                  title: "Les factures introuvables",
+                  desc: "Factures, contrôles techniques, carte grise... introuvables au moment de faire la comptabilité ou de revendre.",
                 },
                 {
                   iconPath: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
                   iconColor: "text-red-500",
                   title: "Les coûts inconnus",
-                  desc: "Aucune visibilité sur vos dépenses d'entretien annuelles. Impossible d'anticiper le budget.",
+                  desc: "Impossible de savoir combien vous coûte chaque véhicule sur l'année, ni d'anticiper le budget.",
                 },
                 {
                   iconPath: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z",
                   iconColor: "text-orange-500",
-                  title: "La panne évitable",
-                  desc: "Un entretien négligé coûte toujours plus cher. La prévention est moins chère que la réparation.",
+                  title: "Le véhicule immobilisé",
+                  desc: "Une panne évitable sur un utilitaire, c'est une journée de travail perdue et une réparation plus chère.",
                 },
               ].map((c) => (
                 <article key={c.title} className="rounded-2xl border border-border bg-white p-6 shadow-sm">
@@ -126,13 +126,19 @@ export function Landing() {
         <section id="features" className="bg-slate-50 px-6 py-16" aria-labelledby="features-title">
           <div className="mx-auto max-w-5xl">
             <h2 id="features-title" className="mb-2 text-center text-3xl font-black">
-              Tout pour suivre votre véhicule
+              Tout pour suivre vos véhicules
             </h2>
             <p className="mb-10 text-center text-muted">
-              Des outils simples et efficaces, conçus pour rester sereins.
+              Des outils simples, que vous ayez un véhicule ou vingt.
             </p>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {[
+                {
+                  iconPath: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z",
+                  bg: "bg-green-50 text-green-600",
+                  title: "Multi-véhicules",
+                  desc: "Toute votre flotte dans un seul compte : utilitaires, véhicules de société et voitures personnelles.",
+                },
                 {
                   iconPath: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01",
                   bg: "bg-blue-50 text-blue-600",
@@ -149,25 +155,19 @@ export function Landing() {
                   iconPath: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
                   bg: "bg-purple-50 text-purple-600",
                   title: "Gestion de documents",
-                  desc: "Stockez factures, carte grise et certificats en sécurité. Accessibles depuis n'importe quel appareil.",
+                  desc: "Rangez factures, carte grise et assurance avec chaque véhicule. Retrouvez-les en quelques secondes, depuis n'importe quel appareil.",
                 },
                 {
                   iconPath: ["M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z", "M15 11a3 3 0 11-6 0 3 3 0 016 0z"],
                   bg: "bg-orange-50 text-orange-600",
                   title: "Recherche de garages",
-                  desc: "Trouvez un garagiste à proximité grâce à la carte interactive. Filtrez par type de service.",
+                  desc: "Trouvez les garages autour de vous sur une carte interactive, où que vous soyez.",
                 },
                 {
                   iconPath: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z",
                   bg: "bg-blue-50 text-blue-600",
-                  title: "Statistiques de coûts",
-                  desc: "Visualisez vos dépenses d'entretien par catégorie et par période. Anticipez vos budgets.",
-                },
-                {
-                  iconPath: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z",
-                  bg: "bg-green-50 text-green-600",
-                  title: "Multi-véhicules",
-                  desc: "Gérez plusieurs véhicules depuis un seul compte. Données synchronisées et sauvegardées en sécurité.",
+                  title: "Suivi des coûts",
+                  desc: "Vos dépenses par véhicule, par type d'entretien et par mois. Pratique pour la comptabilité.",
                 },
               ].map((f) => (
                 <article key={f.title} className="rounded-2xl border border-border p-6 transition hover:-translate-y-0.5 hover:shadow-md">
@@ -189,7 +189,7 @@ export function Landing() {
               Démarrez en 3 étapes
             </h2>
             <p className="mb-12 text-center text-muted">
-              Pas de configuration complexe. En deux minutes, votre véhicule est suivi.
+              Pas de configuration complexe. En deux minutes, votre premier véhicule est suivi.
             </p>
             <div className="grid gap-8 sm:grid-cols-3">
               {[
@@ -202,8 +202,8 @@ export function Landing() {
                 {
                   step: "2",
                   iconPath: "M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0zM3 10h1l1-4h12l1 4h1M5 10h14",
-                  title: "Ajoutez votre véhicule",
-                  desc: "Renseignez la marque, le modèle, l'année et le kilométrage actuel. Autant de véhicules que vous voulez.",
+                  title: "Ajoutez vos véhicules",
+                  desc: "Renseignez la marque, le modèle, l'année et le kilométrage. Ajoutez-en autant que nécessaire.",
                 },
                 {
                   step: "3",
@@ -228,19 +228,19 @@ export function Landing() {
             </div>
 
             <div className="mt-12 rounded-2xl border border-border bg-white p-6">
-              <p className="mb-4 text-sm font-semibold">🔒 Sécurité et confidentialité</p>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <h3 className="mb-4 text-sm font-semibold">Sécurité et confidentialité</h3>
+              <ul className="grid gap-2 sm:grid-cols-2">
                 {[
-                  "Données chiffrées · RGPD compliant",
-                  "Hébergement européen (Vercel · Render)",
+                  "Mots de passe chiffrés, jamais stockés en clair",
+                  "Conforme au RGPD",
                   "Aucune revente de données à des tiers",
-                  "Suppression de compte à tout moment",
-                  "Export de vos données (droit RGPD)",
-                  "Authentification sécurisée par JWT",
+                  "Aucune publicité",
+                  "Export de toutes vos données à tout moment",
+                  "Suppression du compte à tout moment",
                 ].map((item) => (
-                  <p key={item} className="text-sm text-muted">✓ {item}</p>
+                  <li key={item} className="text-sm text-muted"><span aria-hidden="true">✓ </span>{item}</li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </section>
@@ -253,20 +253,19 @@ export function Landing() {
         >
           <div className="mx-auto max-w-xl">
             <h2 id="cta-title" className="mb-3 text-3xl font-black">
-              Prêt à ne plus oublier vos révisions ?
+              Prêt à ne plus rien oublier ?
             </h2>
             <p className="mb-8 text-white/80">
-              Gratuit, sans engagement, accessible depuis n'importe quel appareil.
+              Gratuit et sans engagement, pour un véhicule comme pour toute une flotte.
             </p>
             <Link
               to="/register"
               className="inline-block rounded-full bg-white px-10 py-3.5 text-base font-bold text-primary hover:bg-blue-50"
-              aria-label="Créer mon compte gratuit"
             >
-              Créer mon compte gratuit →
+              Créer mon compte gratuit <span aria-hidden="true">→</span>
             </Link>
-            <p className="mt-4 text-xs text-white/60">
-              Aucune carte bancaire requise · Annulable à tout moment · RGPD ✓
+            <p className="mt-4 text-xs text-white/70">
+              Aucune carte bancaire requise · Annulable à tout moment · Conforme RGPD
             </p>
           </div>
         </section>
@@ -277,13 +276,13 @@ export function Landing() {
         <div className="mx-auto max-w-5xl">
           <div className="mb-8 grid gap-8 sm:grid-cols-3">
             <div>
-              <p className="mb-2 text-base font-bold text-white">🚗 MonSuiviAuto</p>
+              <p className="mb-2 text-base font-bold text-white">MonSuiviAuto</p>
               <p className="text-xs leading-relaxed">
-                L'application gratuite qui simplifie le suivi d'entretien de votre véhicule.
+                L'application gratuite qui simplifie le suivi d'entretien de vos véhicules, personnels et professionnels.
               </p>
             </div>
             <div>
-              <h4 className="mb-3 font-semibold text-white">Produit</h4>
+              <h2 className="mb-3 text-sm font-semibold text-white">Produit</h2>
               <ul className="space-y-2">
                 <li><a href="#features" className="hover:text-white">Fonctionnalités</a></li>
                 <li><Link to="/register" className="hover:text-white">S'inscrire</Link></li>
@@ -291,16 +290,23 @@ export function Landing() {
               </ul>
             </div>
             <div>
-              <h4 className="mb-3 font-semibold text-white">Légal</h4>
+              <h2 className="mb-3 text-sm font-semibold text-white">Légal</h2>
               <ul className="space-y-2">
-                <li><Link to="/legal" className="hover:text-white">Mentions légales & CGU</Link></li>
-                <li><a href="mailto:contact@monsuiviauto.fr" className="hover:text-white">Contact</a></li>
+                <li><Link to="/legal#mentions" className="hover:text-white">Mentions légales</Link></li>
+                <li><Link to="/legal#cgu" className="hover:text-white">Conditions générales d'utilisation</Link></li>
+                <li><Link to="/legal#confidentialite" className="hover:text-white">Politique de confidentialité</Link></li>
+                <li><Link to="/legal#cookies" className="hover:text-white">Cookies</Link></li>
+                <li>
+                  Contact :{" "}
+                  <a href="mailto:monsuiviauto.contact@gmail.com" className="break-all underline hover:text-white">
+                    monsuiviauto.contact@gmail.com
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-white/10 pt-6 text-center text-xs text-slate-500">
-            © 2025 MonSuiviAuto — Tous droits réservés ·{" "}
-            <Link to="/legal" className="hover:text-white">Mentions légales</Link>
+          <div className="border-t border-white/10 pt-6 text-center text-xs text-slate-400">
+            © {new Date().getFullYear()} MonSuiviAuto · Tous droits réservés
           </div>
         </div>
       </footer>
